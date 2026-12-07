@@ -41,7 +41,10 @@ final class ScheduleViewController: UIViewController {
     private lazy var doneButton: UIButton = {
         let button = UIButton(type: .system)
         button.translatesAutoresizingMaskIntoConstraints = false
-        button.setTitle("Готово", for: .normal)
+        button.setTitle(
+            NSLocalizedString("schedule.done", comment: "Done button title on schedule screen"),
+            for: .normal
+        )
         button.titleLabel?.font = .systemFont(ofSize: 16, weight: .medium)
         button.setTitleColor(UIColor(resource: .ypWhite), for: .normal)
         button.backgroundColor = UIColor(resource: .ypBlack)
@@ -53,20 +56,20 @@ final class ScheduleViewController: UIViewController {
     // MARK: - Initialization
 
     init(selectedDays: [Weekday]) {
-            self.selectedDays = Set(selectedDays)
-            super.init(nibName: nil, bundle: nil)
-        }
+        self.selectedDays = Set(selectedDays)
+        super.init(nibName: nil, bundle: nil)
+    }
 
-        @available(*, unavailable)
-        required init?(coder: NSCoder) {
-            nil
-        }
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        nil
+    }
 
     // MARK: - Lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Расписание"
+        title = NSLocalizedString("schedule.title", comment: "Schedule screen title")
         view.backgroundColor = UIColor(resource: .ypWhite)
         setupViews()
     }
@@ -92,13 +95,20 @@ final class ScheduleViewController: UIViewController {
 
     private func title(for weekday: Weekday) -> String {
         switch weekday {
-        case .monday: return "Понедельник"
-        case .tuesday: return "Вторник"
-        case .wednesday: return "Среда"
-        case .thursday: return "Четверг"
-        case .friday: return "Пятница"
-        case .saturday: return "Суббота"
-        case .sunday: return "Воскресенье"
+        case .monday:
+            return NSLocalizedString("weekday.monday", comment: "Monday full name")
+        case .tuesday:
+            return NSLocalizedString("weekday.tuesday", comment: "Tuesday full name")
+        case .wednesday:
+            return NSLocalizedString("weekday.wednesday", comment: "Wednesday full name")
+        case .thursday:
+            return NSLocalizedString("weekday.thursday", comment: "Thursday full name")
+        case .friday:
+            return NSLocalizedString("weekday.friday", comment: "Friday full name")
+        case .saturday:
+            return NSLocalizedString("weekday.saturday", comment: "Saturday full name")
+        case .sunday:
+            return NSLocalizedString("weekday.sunday", comment: "Sunday full name")
         }
     }
 

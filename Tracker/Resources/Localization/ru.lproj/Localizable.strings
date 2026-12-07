@@ -1,0 +1,59 @@
+/*
+  Localizable.strings
+  Tracker
+
+  Created by Aleksandr on 07.12.2026.
+  
+*/
+
+"trackers.title" = "Трекеры";
+"trackers.search.placeholder" = "Поиск";
+"new_habit.title" = "Новая привычка";
+"schedule.title" = "Расписание";
+"schedule.every_day" = "Каждый день";
+"trackers.empty.default" = "Что будем отслеживать?";
+"trackers.empty.search" = "Ничего не найдено";
+"tracker_type.title" = "Создание трекера";
+"tracker_type.habit" = "Привычка";
+"tracker_type.irregular_event" = "Нерегулярное событие";
+"irregular_event.title" = "Новое нерегулярное событие";
+"schedule.done" = "Готово";
+"weekday.monday" = "Понедельник";
+"weekday.tuesday" = "Вторник";
+"weekday.wednesday" = "Среда";
+"weekday.thursday" = "Четверг";
+"weekday.friday" = "Пятница";
+"weekday.saturday" = "Суббота";
+"weekday.sunday" = "Воскресенье";
+"categories.title" = "Категория";
+"categories.empty" = "Привычки и события можно\nобъединить по смыслу";
+"categories.add" = "Добавить категорию";
+"tracker_form.title.placeholder" = "Введите название трекера";
+"tracker_form.category" = "Категория";
+"tracker_form.emoji" = "Emoji";
+"tracker_form.color" = "Цвет";
+"tracker_form.cancel" = "Отменить";
+"cancel" = "Отменить";
+"tracker_form.create" = "Создать";
+"new_category.title" = "Новая категория";
+"new_category.placeholder" = "Введите название категории";
+"tab.statistics" = "Статистика";
+"tracker.context.pin" = "Закрепить";
+"tracker.context.unpin" = "Открепить";
+"tracker.context.edit" = "Редактировать";
+"tracker.context.delete" = "Удалить";
+"tracker.delete.confirmation" = "Уверены, что хотите удалить трекер?";
+"trackers.pinned.title" = "Закреплённые";
+"edit_tracker.title" = "Редактирование привычки";
+"tracker_form.save" = "Сохранить";
+"filters.title" = "Фильтры";
+"filters.button" = "Фильтры";
+"filters.all" = "Все трекеры";
+"filters.today" = "Трекеры на сегодня";
+"filters.completed" = "Завершённые";
+"filters.incomplete" = "Незавершённые";
+"statistics.empty.title" = "Анализировать пока нечего";
+"statistics.best_period" = "Лучший период";
+"statistics.perfect_days" = "Идеальные дни";
+"statistics.completed_trackers" = "Трекеров завершено";
+"statistics.average_value" = "Среднее значение";

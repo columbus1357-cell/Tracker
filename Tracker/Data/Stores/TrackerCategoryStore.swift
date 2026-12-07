@@ -82,7 +82,8 @@ final class TrackerCategoryStore: NSObject {
                     color: color,
                     emoji: emoji,
                     schedule: schedule,
-                    createdDate: trackerCoreData.createdDate
+                    createdDate: trackerCoreData.createdDate,
+                    isPinned: trackerCoreData.isPinned
                 )
             }
             return TrackerCategory(title: title, trackers: trackers)

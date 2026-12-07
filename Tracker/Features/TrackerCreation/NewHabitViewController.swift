@@ -53,7 +53,11 @@ final class NewHabitViewController: BaseTrackerFormViewController {
         button.translatesAutoresizingMaskIntoConstraints = false
         button.contentHorizontalAlignment = .left
         button.addTarget(self, action: #selector(scheduleButtonTapped), for: .touchUpInside)
-        configureOptionButton(button, title: "Расписание", subtitle: nil)
+        configureOptionButton(
+            button,
+            title: NSLocalizedString("schedule.title", comment: "Schedule option title"),
+            subtitle: nil
+        )
         return button
     }()
 
@@ -61,7 +65,7 @@ final class NewHabitViewController: BaseTrackerFormViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Новая привычка"
+        title = NSLocalizedString("new_habit.title", comment: "New habit screen title")
         updateScheduleSubtitle()
     }
 
@@ -112,13 +116,17 @@ final class NewHabitViewController: BaseTrackerFormViewController {
     private func updateScheduleSubtitle() {
         let subtitle: String?
         if selectedDays.count == Weekday.allCases.count {
-            subtitle = "Каждый день"
+            subtitle = NSLocalizedString("schedule.every_day", comment: "Every day schedule subtitle")
         } else if selectedDays.isEmpty {
             subtitle = nil
         } else {
             subtitle = selectedDays.map { shortTitle(for: $0) }.joined(separator: ", ")
         }
-        configureOptionButton(scheduleButton, title: "Расписание", subtitle: subtitle)
+        configureOptionButton(
+            scheduleButton,
+            title: NSLocalizedString("schedule.title", comment: "Schedule option title"),
+            subtitle: subtitle
+        )
     }
 
     private func shortTitle(for weekday: Weekday) -> String {
