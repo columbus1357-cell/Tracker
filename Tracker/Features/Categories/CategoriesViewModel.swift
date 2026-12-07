@@ -40,7 +40,7 @@ final class CategoriesViewModel {
     // MARK: - Public Methods
 
     func loadCategories() {
-        categories = categoryStore.fetchCategories().map { $0.title }
+        categories = categoryStore.fetchCategoryTitles()
     }
 
     func addCategory(title: String) {
@@ -64,7 +64,6 @@ final class CategoriesViewModel {
     func didSelectRow(at index: Int) {
         let category = categories[index]
         selectedCategory = category
-        onCategoriesChange?(categories)
         onCategorySelected?(category)
     }
 }

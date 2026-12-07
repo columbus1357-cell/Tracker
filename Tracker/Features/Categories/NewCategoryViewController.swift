@@ -52,6 +52,12 @@ final class NewCategoryViewController: UIViewController {
         return button
     }()
 
+    private var validCategoryTitle: String? {
+        let title = categoryTextField.text?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return title.isEmpty ? nil : title
+    }
+
     // MARK: - Init
 
     init(onCreateCategory: @escaping (String) -> Void) {
@@ -97,8 +103,7 @@ final class NewCategoryViewController: UIViewController {
     }
 
     private func updateDoneButtonState() {
-        let text = categoryTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        let isEnabled = !text.isEmpty
+        let isEnabled = validCategoryTitle != nil
         doneButton.isEnabled = isEnabled
         doneButton.backgroundColor = isEnabled
             ? UIColor(resource: .ypBlack)
@@ -113,10 +118,7 @@ final class NewCategoryViewController: UIViewController {
     }
 
     @objc private func doneButtonTapped() {
-        guard let title = categoryTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines),
-              !title.isEmpty else {
-            return
-        }
+        guard let title = validCategoryTitle else { return }
         onCreateCategory(title)
         dismiss(animated: true)
     }

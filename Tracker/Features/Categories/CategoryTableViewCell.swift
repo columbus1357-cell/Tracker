@@ -30,9 +30,7 @@ final class CategoryTableViewCell: UITableViewCell {
 
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
-        backgroundColor = UIColor(resource: .ypBackground)
-        selectionStyle = .none
-        setupViews()
+        setupUI()
     }
 
     @available(*, unavailable)
@@ -45,10 +43,23 @@ final class CategoryTableViewCell: UITableViewCell {
         checkmarkImageView.isHidden = !isSelected
     }
 
-    private func setupViews() {
+    private func setupUI() {
+        configureAppearance()
+        addSubviews()
+        setupConstraints()
+    }
+
+    private func configureAppearance() {
+        backgroundColor = UIColor(resource: .ypBackground)
+        selectionStyle = .none
+    }
+
+    private func addSubviews() {
         contentView.addSubview(titleLabel)
         contentView.addSubview(checkmarkImageView)
+    }
 
+    private func setupConstraints() {
         NSLayoutConstraint.activate([
             titleLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
             titleLabel.centerYAnchor.constraint(equalTo: contentView.centerYAnchor),

@@ -44,6 +44,10 @@ final class TrackerCategoryStore: NSObject {
         self.init(context: DataBaseStore.shared.viewContext)
     }
 
+    func fetchCategoryTitles() -> [String] {
+        (fetchedResultsController.fetchedObjects ?? []).map { $0.title ?? "" }
+    }
+
     func fetchCategories() -> [TrackerCategory] {
         let objects = fetchedResultsController.fetchedObjects ?? []
         return objects.map { categoryCoreData in
