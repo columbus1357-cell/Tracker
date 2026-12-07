@@ -52,6 +52,17 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
         return label
     }()
 
+    private let pinImageView: UIImageView = {
+        let imageView = UIImageView()
+        let config = UIImage.SymbolConfiguration(pointSize: 12, weight: .medium)
+        imageView.image = UIImage(systemName: "pin.fill", withConfiguration: config)
+        imageView.tintColor = .white
+        imageView.contentMode = .scaleAspectFit
+        imageView.isHidden = true
+        imageView.translatesAutoresizingMaskIntoConstraints = false
+        return imageView
+    }()
+
     private let titleLabel: UILabel = {
         let label = UILabel()
         label.font = .systemFont(ofSize: 12, weight: .medium)
@@ -96,6 +107,7 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
         emojiLabel.text = nil
         titleLabel.text = nil
         daysLabel.text = nil
+        pinImageView.isHidden = true
         cardView.backgroundColor = nil
         actionButton.backgroundColor = nil
         actionButton.setImage(nil, for: .normal)
@@ -113,6 +125,7 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
         emojiLabel.text = tracker.emoji
         titleLabel.text = tracker.title
         daysLabel.text = daysWordForm(for: completedDaysCount)
+        pinImageView.isHidden = !tracker.isPinned
 
         actionButton.isEnabled = !isFutureDate
         actionButton.alpha = isFutureDate ? 0.3 : 1.0
@@ -135,21 +148,15 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
     // MARK: - Private Methods
 
     private func daysWordForm(for count: Int) -> String {
-        let mod100 = count % 100
-        if mod100 >= 11 && mod100 <= 19 {
-            return "\(count) дней"
-        }
-        switch count % 10 {
-        case 1: return "\(count) день"
-        case 2, 3, 4: return "\(count) дня"
-        default: return "\(count) дней"
-        }
+        let format = NSLocalizedString("days_count", comment: "Number of completed days")
+        return String.localizedStringWithFormat(format, count)
     }
 
     private func setupViews() {
         contentView.addSubview(cardView)
         cardView.addSubview(emojiCircleView)
         emojiCircleView.addSubview(emojiLabel)
+        cardView.addSubview(pinImageView)
         cardView.addSubview(titleLabel)
 
         contentView.addSubview(daysLabel)
@@ -170,6 +177,11 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
 
             emojiLabel.centerXAnchor.constraint(equalTo: emojiCircleView.centerXAnchor),
             emojiLabel.centerYAnchor.constraint(equalTo: emojiCircleView.centerYAnchor),
+
+            pinImageView.topAnchor.constraint(equalTo: cardView.topAnchor, constant: 12),
+            pinImageView.trailingAnchor.constraint(equalTo: cardView.trailingAnchor, constant: -12),
+            pinImageView.widthAnchor.constraint(equalToConstant: 16),
+            pinImageView.heightAnchor.constraint(equalToConstant: 16),
 
             titleLabel.leadingAnchor.constraint(equalTo: cardView.leadingAnchor, constant: 12),
             titleLabel.trailingAnchor.constraint(equalTo: cardView.trailingAnchor, constant: -12),

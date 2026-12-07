@@ -1,0 +1,59 @@
+/*
+  Localizable.strings
+  Tracker
+
+  Created by Aleksandr on 07.12.2026.
+  
+*/
+
+"trackers.title" = "Trackers";
+"trackers.search.placeholder" = "Search";
+"new_habit.title" = "New Habit";
+"schedule.title" = "Schedule";
+"schedule.every_day" = "Every day";
+"trackers.empty.default" = "What will we track?";
+"trackers.empty.search" = "Nothing found";
+"tracker_type.title" = "Create Tracker";
+"tracker_type.habit" = "Habit";
+"tracker_type.irregular_event" = "Irregular Event";
+"irregular_event.title" = "New Irregular Event";
+"schedule.done" = "Done";
+"weekday.monday" = "Monday";
+"weekday.tuesday" = "Tuesday";
+"weekday.wednesday" = "Wednesday";
+"weekday.thursday" = "Thursday";
+"weekday.friday" = "Friday";
+"weekday.saturday" = "Saturday";
+"weekday.sunday" = "Sunday";
+"categories.title" = "Category";
+"categories.empty" = "Habits and events can be\ngrouped by meaning";
+"categories.add" = "Add Category";
+"tracker_form.title.placeholder" = "Enter tracker title";
+"tracker_form.category" = "Category";
+"tracker_form.emoji" = "Emoji";
+"tracker_form.color" = "Color";
+"tracker_form.cancel" = "Cancel";
+"tracker_form.create" = "Create";
+"new_category.title" = "New Category";
+"new_category.placeholder" = "Enter category title";
+"tab.statistics" = "Statistics";
+"tracker.context.pin" = "Pin";
+"tracker.context.unpin" = "Unpin";
+"tracker.context.edit" = "Edit";
+"tracker.context.delete" = "Delete";
+"tracker.delete.confirmation" = "Are you sure you want to delete the tracker?";
+"trackers.pinned.title" = "Pinned";
+"edit_tracker.title" = "Edit Habit";
+"tracker_form.save" = "Save";
+"filters.title" = "Filters";
+"filters.button" = "Filters";
+"filters.all" = "All trackers";
+"filters.today" = "Trackers for today";
+"filters.completed" = "Completed";
+"filters.incomplete" = "Incomplete";
+"filters.incomplete" = "Incomplete";
+"statistics.empty.title" = "There is nothing to analyze yet";
+"statistics.best_period" = "Best period";
+"statistics.perfect_days" = "Perfect days";
+"statistics.completed_trackers" = "Trackers completed";
+"statistics.average_value" = "Average value";

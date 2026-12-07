@@ -40,13 +40,13 @@ class BaseTrackerFormViewController: UIViewController {
         UIColor(resource: .ypColorSelection18)
     ]
     
-    
-    
     // MARK: - Properties
     
     var selectedEmoji: String?
     var selectedColor: UIColor?
     var selectedCategory: String?
+    var editingTracker: Tracker?
+    var completedDaysCount: Int?
     
     // MARK: - UI Elements
     
@@ -63,10 +63,23 @@ class BaseTrackerFormViewController: UIViewController {
         return view
     }()
     
+    private lazy var completedDaysLabel: UILabel = {
+        let label = UILabel()
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.font = .systemFont(ofSize: 32, weight: .bold)
+        label.textColor = UIColor(resource: .ypBlack)
+        label.textAlignment = .center
+        label.isHidden = true
+        return label
+    }()
+    
     lazy var titleTextField: UITextField = {
         let textField = UITextField()
         textField.translatesAutoresizingMaskIntoConstraints = false
-        textField.placeholder = "Введите название трекера"
+        textField.placeholder = NSLocalizedString(
+            "tracker_form.title.placeholder",
+            comment: "Tracker title text field placeholder"
+        )
         textField.font = .systemFont(ofSize: 17, weight: .regular)
         textField.backgroundColor = UIColor(resource: .ypBackground)
         textField.layer.cornerRadius = 16
@@ -89,14 +102,18 @@ class BaseTrackerFormViewController: UIViewController {
         button.backgroundColor = UIColor(resource: .ypBackground)
         button.layer.cornerRadius = 16
         button.addTarget(self, action: #selector(categoryButtonTapped), for: .touchUpInside)
-        configureOptionButton(button, title: "Категория", subtitle: nil)
+        configureOptionButton(
+            button,
+            title: NSLocalizedString("tracker_form.category", comment: "Category option title"),
+            subtitle: nil
+        )
         return button
     }()
     
     private lazy var emojiTitleLabel: UILabel = {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
-        label.text = "Emoji"
+        label.text = NSLocalizedString("tracker_form.emoji", comment: "Emoji section header")
         label.font = .systemFont(ofSize: 19, weight: .bold)
         label.textColor = UIColor(resource: .ypBlack)
         return label
@@ -121,7 +138,7 @@ class BaseTrackerFormViewController: UIViewController {
     private lazy var colorTitleLabel: UILabel = {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
-        label.text = "Цвет"
+        label.text = NSLocalizedString("tracker_form.color", comment: "Color section header")
         label.font = .systemFont(ofSize: 19, weight: .bold)
         label.textColor = UIColor(resource: .ypBlack)
         return label
@@ -155,7 +172,10 @@ class BaseTrackerFormViewController: UIViewController {
     private lazy var cancelButton: UIButton = {
         let button = UIButton(type: .system)
         button.translatesAutoresizingMaskIntoConstraints = false
-        button.setTitle("Отменить", for: .normal)
+        button.setTitle(
+            NSLocalizedString("tracker_form.cancel", comment: "Cancel creation button title"),
+            for: .normal
+        )
         button.titleLabel?.font = .systemFont(ofSize: 16, weight: .medium)
         button.setTitleColor(UIColor(resource: .ypRed), for: .normal)
         button.layer.cornerRadius = 16
@@ -168,7 +188,10 @@ class BaseTrackerFormViewController: UIViewController {
     lazy var createButton: UIButton = {
         let button = UIButton(type: .system)
         button.translatesAutoresizingMaskIntoConstraints = false
-        button.setTitle("Создать", for: .normal)
+        button.setTitle(
+            NSLocalizedString("tracker_form.create", comment: "Create tracker button title"),
+            for: .normal
+        )
         button.titleLabel?.font = .systemFont(ofSize: 16, weight: .medium)
         button.layer.cornerRadius = 16
         button.addTarget(self, action: #selector(createButtonTapped), for: .touchUpInside)
@@ -185,6 +208,7 @@ class BaseTrackerFormViewController: UIViewController {
         setupEmojiViews()
         setupColorViews()
         setupHideKeyboardGesture()
+        applyEditingTrackerIfNeeded()
         updateCreateButtonState()
     }
     
@@ -203,6 +227,34 @@ class BaseTrackerFormViewController: UIViewController {
     }
     
     func didTapCreateButton() {}
+    
+    func applyEditingTrackerIfNeeded() {
+        guard let tracker = editingTracker else { return }
+        titleTextField.text = tracker.title
+        selectedEmoji = tracker.emoji
+        selectedColor = tracker.color
+        createButton.setTitle(
+            NSLocalizedString("tracker_form.save", comment: "Save edited tracker button title"),
+            for: .normal
+        )
+        
+        if let selectedCategory {
+            configureOptionButton(
+                categoryButton,
+                title: NSLocalizedString("tracker_form.category", comment: "Category option title"),
+                subtitle: selectedCategory
+            )
+        }
+        
+        if let completedDaysCount {
+            let format = NSLocalizedString("days_count", comment: "Number of completed days")
+            completedDaysLabel.text = String.localizedStringWithFormat(format, completedDaysCount)
+            completedDaysLabel.isHidden = false
+        }
+        
+        emojiCollectionView.reloadData()
+        colorCollectionView.reloadData()
+    }
     
     // MARK: - Helpers
     
@@ -250,6 +302,7 @@ class BaseTrackerFormViewController: UIViewController {
         view.addSubview(scrollView)
         view.addSubview(buttonsStackView)
         scrollView.addSubview(contentView)
+        contentView.addSubview(completedDaysLabel)
         contentView.addSubview(titleTextField)
         
         NSLayoutConstraint.activate([
@@ -269,7 +322,11 @@ class BaseTrackerFormViewController: UIViewController {
             contentView.bottomAnchor.constraint(equalTo: scrollView.bottomAnchor),
             contentView.widthAnchor.constraint(equalTo: scrollView.widthAnchor),
             
-            titleTextField.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 24),
+            completedDaysLabel.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 24),
+            completedDaysLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
+            completedDaysLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
+            
+            titleTextField.topAnchor.constraint(equalTo: completedDaysLabel.bottomAnchor, constant: 24),
             titleTextField.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
             titleTextField.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
             titleTextField.heightAnchor.constraint(equalToConstant: 75)
@@ -320,15 +377,19 @@ class BaseTrackerFormViewController: UIViewController {
     }
     
     @objc func categoryButtonTapped() {
-            let viewModel = CategoriesViewModel(selectedCategory: selectedCategory)
-            let categoriesVC = CategoriesViewController(viewModel: viewModel)
-            categoriesVC.onCategorySelected = { [weak self] category in
-                guard let self else { return }
-                self.selectedCategory = category
-                self.configureOptionButton(self.categoryButton, title: "Категория", subtitle: category)
-            }
-            present(categoriesVC, animated: true)
+        let viewModel = CategoriesViewModel(selectedCategory: selectedCategory)
+        let categoriesVC = CategoriesViewController(viewModel: viewModel)
+        categoriesVC.onCategorySelected = { [weak self] category in
+            guard let self else { return }
+            self.selectedCategory = category
+            self.configureOptionButton(
+                self.categoryButton,
+                title: NSLocalizedString("tracker_form.category", comment: "Category option title"),
+                subtitle: category
+            )
         }
+        present(categoriesVC, animated: true)
+    }
     
     @objc private func cancelButtonTapped() {
         dismiss(animated: true)
@@ -417,6 +478,7 @@ extension BaseTrackerFormViewController: UICollectionViewDataSource, UICollectio
         collectionView === colorCollectionView ? 8 : 0
     }
 }
+
 // MARK: - UITextFieldDelegate
 
 extension BaseTrackerFormViewController: UITextFieldDelegate {

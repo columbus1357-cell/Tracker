@@ -42,7 +42,7 @@ final class NewIrregularEventViewController: BaseTrackerFormViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Новое нерегулярное событие"
+        title = NSLocalizedString("irregular_event.title", comment: "New irregular event screen title")
     }
 
     // MARK: - Overrides

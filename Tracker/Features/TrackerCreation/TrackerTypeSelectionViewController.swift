@@ -45,7 +45,10 @@ final class TrackerTypeSelectionViewController: UIViewController {
     private lazy var habitButton: UIButton = {
         let button = UIButton(type: .system)
         button.translatesAutoresizingMaskIntoConstraints = false
-        button.setTitle("Привычка", for: .normal)
+        button.setTitle(
+            NSLocalizedString("tracker_type.habit", comment: "Habit creation button title"),
+            for: .normal
+        )
         button.titleLabel?.font = .systemFont(ofSize: 16, weight: .medium)
         button.setTitleColor(UIColor(resource: .ypWhite), for: .normal)
         button.backgroundColor = UIColor(resource: .ypBlack)
@@ -57,7 +60,10 @@ final class TrackerTypeSelectionViewController: UIViewController {
     private lazy var irregularEventButton: UIButton = {
         let button = UIButton(type: .system)
         button.translatesAutoresizingMaskIntoConstraints = false
-        button.setTitle("Нерегулярное событие", for: .normal)
+        button.setTitle(
+            NSLocalizedString("tracker_type.irregular_event", comment: "Irregular event creation button title"),
+            for: .normal
+        )
         button.titleLabel?.font = .systemFont(ofSize: 16, weight: .medium)
         button.setTitleColor(UIColor(resource: .ypWhite), for: .normal)
         button.backgroundColor = UIColor(resource: .ypBlack)
@@ -70,7 +76,7 @@ final class TrackerTypeSelectionViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Создание трекера"
+        title = NSLocalizedString("tracker_type.title", comment: "Tracker type selection screen title")
         view.backgroundColor = UIColor(resource: .ypWhite)
         setupViews()
     }

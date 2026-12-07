@@ -40,6 +40,7 @@ struct Tracker {
     let emoji: String
     let schedule: [Weekday]
     let createdDate: Date?
+    let isPinned: Bool
 
     init(
         id: UUID,
@@ -47,7 +48,8 @@ struct Tracker {
         color: UIColor,
         emoji: String,
         schedule: [Weekday],
-        createdDate: Date? = nil
+        createdDate: Date? = nil,
+        isPinned: Bool = false
     ) {
         self.id = id
         self.title = title
@@ -55,6 +57,7 @@ struct Tracker {
         self.emoji = emoji
         self.schedule = schedule
         self.createdDate = createdDate
+        self.isPinned = isPinned
     }
 }
 
